@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C5 Content Engine</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+
+    :root {
+      /* Palette */
+      --c5-orange: #FF4438;
+      --c5-black: #111111;
+      --c5-gray-bg: #F4F4F4;
+      --c5-text-main: #222222;
+      --c5-text-muted: #555555;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #fcfcfc;
+      font-family: 'Inter', sans-serif;
+      color: var(--c5-text-main);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 1100px;
+      background: #fff;
+      margin: 40px;
+      padding: 70px 60px;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+      border-top: 8px solid var(--c5-black);
+    }
+
+    /* --- Typography --- */
+    h1 {
+      font-weight: 900;
+      font-size: 56px; 
+      line-height: 1.1;
+      margin: 0 0 24px 0;
+      letter-spacing: -0.04em;
+      color: var(--c5-black);
+    }
+
+    h2, .features-header, .section-header {
+      font-size: 20px; 
+      font-weight: 900; 
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--c5-black);
+      margin: 0 0 16px 0;
+    }
+
+    h3, h4, h5 {
+      font-size: 18px;
+      font-weight: 700; 
+      color: var(--c5-black);
+      margin: 0 0 10px 0;
+      line-height: 1.3;
+    }
+
+    p, li {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--c5-text-muted);
+      margin-bottom: 12px;
+    }
+    
+    strong { color: var(--c5-black); font-weight: 700; }
+
+    /* --- Header --- */
+    header { margin-bottom: 60px; }
+
+    .brand-mark {
+      font-weight: 900;
+      font-size: 24px;
+      letter-spacing: -0.05em;
+      margin-bottom: 24px;
+      display: block;
+      color: var(--c5-black);
+    }
+
+    .sticker-text {
+      display: inline-block;
+      transform: rotate(-1.5deg);
+      background: var(--c5-black);
+      color: #fff;
+      padding: 2px 18px;
+      box-shadow: 4px 4px 0px rgba(0,0,0,0.15);
+      margin: 0 6px;
+    }
+
+    .subtitle {
+      font-size: 22px; 
+      font-weight: 500;
+      color: var(--c5-text-muted);
+      line-height: 1.4;
+      max-width: 900px;
+    }
+
+    /* --- Context Grid --- */
+    .context-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      margin-bottom: 60px;
+      align-items: start;
+    }
+
+    .problem-box {
+      background: #FFF0ED;
+      padding: 32px;
+      border-radius: 8px;
+      border-left: 4px solid var(--c5-orange);
+    }
+
+    .problem-label {
+      font-size: 13px; 
+      font-weight: 700;
+      color: var(--c5-orange);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .problem-box p { color: var(--c5-text-main); }
+
+    /* --- Features --- */
+    .features-container {
+      background: var(--c5-gray-bg);
+      padding: 40px;
+      border-radius: 12px;
+      margin-bottom: 50px;
+    }
+
+    .features-header {
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 16px;
+      display: inline-block;
+      margin-bottom: 32px;
+    }
+
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: #fff;
+      padding: 28px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+    }
+
+    .feature-card h4::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 3px;
+      background: var(--c5-orange);
+      margin-bottom: 12px;
+      border-radius: 2px;
+    }
+
+    /* --- Pricing Section (Split) --- */
+    .pricing-section {
+      background: var(--c5-black);
+      color: #fff;
+      border-radius: 12px;
+      padding: 48px;
+      margin-bottom: 50px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid #333;
+      margin-bottom: 30px;
+    }
+
+    .tier h5 {
+      color: var(--c5-orange);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    
+    .tier-price {
+      font-size: 36px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .tier-price small { font-size: 16px; font-weight: 500; color: #888; margin-left: 4px; }
+    
+    .tier p { color: #ccc; font-size: 14px; }
+
+    .scale-row {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+    
+    .scale-label {
+      color: #888;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .scale-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .scale-item {
+      font-size: 14px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .scale-item::before {
+      content: '+';
+      color: var(--c5-orange);
+      font-weight: 900;
+    }
+
+    /* --- Footer Grid --- */
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      border-top: 1px solid #eee;
+      padding-top: 40px;
+    }
+
+    .logo-list {
+      margin-top: 16px;
+      font-weight: 700;
+      color: #888;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .diff-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .diff-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+    
+    .diff-list li.no::before {
+      content: '×';
+      position: absolute;
+      left: 0;
+      color: #ccc;
+      font-weight: 900;
+    }
+    
+    .diff-list li.yes::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--c5-orange);
+      font-weight: 900;
+    }
+
+    .cta-box {
+      margin-top: 40px;
+      text-align: center;
+    }
+    
+    .cta-link {
+      display: inline-block;
+      background: var(--c5-orange);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+    
+    .cta-link:hover { background: #E0352B; }
+
+    @media print {
+      body { background: #fff; }
+      .sheet { margin: 0; box-shadow: none; border: none; width: 100%; max-width: 100%; padding: 40px; }
+      .problem-box, .features-container, .pricing-section { -webkit-print-color-adjust: exact; }
+      .pricing-section { background: #111 !important; color: #fff !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sheet">
+    
+    <header>
+      <span class="brand-mark">ColumnFive</span>
+      <h1>Your <span class="sticker-text">Content Engine</span> for<br>Brand Storytelling</h1>
+      <div class="subtitle">For fast-growing and mature B2B SaaS teams that need best-in-class content at scale—and a partner that gets sharper the more you produce together.</div>
+    </header>
+
+    <div class="context-grid">
+      <div class="problem-box">
+        <span class="problem-label">The Problem</span>
+        <p><strong>Your content team isn't struggling with strategy—you're struggling with creative capacity that can keep up.</strong></p>
+        <p>Most agencies take months to onboard and rarely deliver senior-level work once the pitch is over. Design subscriptions promise speed but deliver revolving-door juniors and constant re-explaining and quality issues.</p>
+        <p>Meanwhile, the content landscape is accelerating. You don't need another vendor. You need a creative partner embedded in your operation—someone who evolves with you, not just executes for you on an ad hoc basis.</p>
+      </div>
+
+      <div class="solution-box">
+        <div class="section-header">Our Solution</div>
+        <p>We provide ongoing creative support through a dedicated creative pod—a small, senior team that works with you month after month. Our model removes the friction that slows teams down and replaces it with a system that increases quality and output over time.</p>
+      </div>
+    </div>
+
+    <div class="features-container">
+      <div class="features-header">How We Work</div>
+
+      <div class="grid-2x2">
+        <div class="feature-card">
+          <h4>A Dedicated Core Team</h4>
+          <p>You get named senior leadership and a consistent delivery team. No bait-and-switch. No revolving door. Specialist roles flex as needed, but your core team stays intact.</p>
+        </div>
+
+        <div class="feature-card">
+          <h4>Fast Start, No Forced Strategy Engagement</h4>
+          <p>We don't require a long onboarding or separate strategy phase to begin. We get up to speed quickly, learn by doing, and build context as we go—without slowing down execution.</p>
+        </div>
+
+        <div class="feature-card">
+          <h4>A Fixed Operating Rhythm That Compounds Output</h4>
+          <p>Weekly planning, clear prioritization, and defined review cycles create momentum. As the team embeds, they get faster, sharper, and more aligned with your brand every month—requiring less direction and delivering better work faster.</p>
+        </div>
+
+        <div class="feature-card">
+          <h4>Capacity Flexibility for Multiple Workstreams</h4>
+          <p>We can scale up and out the number of initiatives running in parallel workstreams to ensure there are no bottlenecks.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pricing-section">
+      <div class="pricing-grid">
+        <div class="tier">
+          <h5>Growth-Stage Teams (Series A – B)</h5>
+          <div class="tier-price">$15k–$30k <small>/ month</small></div>
+          <p>You're just starting to build the content engine for your next stage. You need consistent output across 2-3 major initiatives without the headache of hiring and coordinating multiple specialists and freelancers.</p>
+        </div>
+        <div class="tier">
+          <h5>Enterprise Teams (Series C+)</h5>
+          <div class="tier-price">$35k+ <small>/ month</small></div>
+          <p>You have a strategy dialed in. The bottleneck is execution at scale. You need dedicated creative support that functions like an embedded brand studio: senior enough to maintain quality, consistent enough to reduce friction, flexible enough to scale.</p>
+        </div>
+      </div>
+      
+      <div class="scale-row">
+        <div class="scale-label">Pricing scales based on:</div>
+        <div class="scale-items">
+          <div class="scale-item">Number of initiatives running in parallel</div>
+          <div class="scale-item">Mix of creative roles required</div>
+          <div class="scale-item">Senior oversight and coordination</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-grid">
+      <div class="who-box">
+        <h4>Who This Is Built For</h4>
+        <p>Fast-growing and mature B2B SaaS companies where creative bottlenecks are blocking growth, not strategy gaps. We've spent 15+ years helping brands scale their brand while smoothing spend and unblocking delivery, without adding headcount.</p>
+        <div class="logo-list">
+          TRUSTED BY: Databricks • HubSpot • GitHub • Instacart • Roblox
+        </div>
+      </div>
+      
+      <div class="diff-box">
+        <h4>What Makes Us Different</h4>
+        <ul class="diff-list">
+          <li class="no">We're not a high-volume content sweatshop with inconsistent quality.</li>
+          <li class="no">We're not a branding agency focused on one-off identity work.</li>
+          <li class="yes"><strong>We are the strategic + executional partner.</strong> We scale up into brand strategy-level work when needed, and scale down into production when timelines compress.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <a href="#" class="cta-link">Book an intro call →</a>
+    </div>
+
+  </div>
+
+</body>
+</html>
